@@ -3,7 +3,14 @@
   <view class="title">把卡住的句子说顺</view>
   <view class="muted intro">收藏、低于 75 分或跳过的句子会出现在这里。</view>
 
-  <view wx:if="{{items.length === 0}}" class="empty-state card">
+  <view wx:if="{{loading}}" class="empty">正在加载复习内容…</view>
+
+  <view wx:elif="{{loadError}}" class="service-error card">
+    <view>{{loadError}}</view>
+    <button class="secondary-button" bindtap="loadItems">重新加载</button>
+  </view>
+
+  <view wx:elif="{{items.length === 0}}" class="empty-state card">
     <view class="empty-icon">✓</view>
     <view class="empty-title">今天没有待复习的句子</view>
     <view class="muted">去完成一节课，收藏喜欢的表达吧。</view>

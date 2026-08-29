@@ -3,6 +3,7 @@ const config = require('../../config')
 const content = require('../../services/content')
 const evaluator = require('../../services/evaluator')
 const recorder = require('../../services/recorder')
+const session = require('../../services/session')
 const storage = require('../../services/storage')
 
 Page({
@@ -52,6 +53,13 @@ Page({
       }
       this.lesson = lesson
       this.configurePlan(lesson)
+    }).catch(() => {
+      wx.showModal({
+        title: '课程暂时不可用',
+        content: '请检查网络后返回重试。',
+        showCancel: false,
+        success: () => wx.navigateBack()
+      })
     })
   },
 
@@ -142,6 +150,7 @@ Page({
     this.audio.stop()
     recorder.ensurePermission().then(() => {
       if (!this.active) return
+      session.recordConsent('recording_privacy', 'accepted').catch(() => {})
       this.recordingStartedAt = Date.now()
       this.setData({
         recordingState: 'recording',
@@ -175,6 +184,7 @@ Page({
       durationMs: result.durationMs,
       recordingSeconds: (result.durationMs / 1000).toFixed(1)
     })
+    this.evaluationAttemptId = storage.createRecordId('attempt')
   },
 
   handleRecordingError(message) {
@@ -194,6 +204,8 @@ Page({
   submitEvaluation() {
     if (!this.data.tempFilePath || this.data.recordingState === 'evaluating') return
     const sentence = this.data.sentence
+    const attemptId = this.evaluationAttemptId || storage.createRecordId('attempt')
+    this.evaluationAttemptId = attemptId
     const attemptNumber = storage.attemptsFor(sentence.id).length + 1
     this.setData({ recordingState: 'evaluating', errorMessage: '' })
     evaluator.evaluate({
@@ -202,10 +214,14 @@ Page({
       sentenceId: sentence.id,
       target: sentence.target,
       durationMs: this.data.durationMs,
-      attemptNumber
+      attemptNumber,
+      attemptId,
+      stage: this.stage,
+      activityDate: storage.localDateKey()
     }).then((result) => {
       if (!this.active) return
       storage.recordAttempt({
+        id: attemptId,
         lessonId: this.lesson.id,
         sentenceId: sentence.id,
         stage: this.stage,
@@ -228,6 +244,7 @@ Page({
   },
 
   retry() {
+    this.evaluationAttemptId = ''
     this.setData({ recordingState: 'idle', tempFilePath: '', result: null, errorMessage: '' })
   },
 

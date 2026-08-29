@@ -1,5 +1,6 @@
 const config = require('../config')
 const scoring = require('../utils/scoring')
+const session = require('./session')
 
 function mockEvaluate(options) {
   return new Promise((resolve) => {
@@ -14,11 +15,15 @@ function remoteEvaluate(options) {
       filePath: options.filePath,
       name: 'audio',
       timeout: 15000,
+      header: session.authorizationHeader(),
       formData: {
         lessonId: options.lessonId,
         sentenceId: options.sentenceId,
         referenceText: options.target,
-        durationMs: String(options.durationMs)
+        durationMs: String(options.durationMs),
+        attemptId: options.attemptId,
+        stage: options.stage,
+        activityDate: options.activityDate
       },
       success(response) {
         try {
@@ -45,4 +50,3 @@ module.exports = {
   evaluate,
   isMock: () => config.evaluationMode === 'mock'
 }
-

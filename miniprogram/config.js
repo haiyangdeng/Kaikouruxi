@@ -1,4 +1,5 @@
 const defaults = require('./config.example')
+const { finalizeConfig } = require('./utils/config')
 
 let local = {}
 try {
@@ -7,5 +8,12 @@ try {
   local = {}
 }
 
-module.exports = Object.assign({}, defaults, local)
+let automation = {}
+try {
+  const system = wx.getSystemInfoSync()
+  if (system.platform === 'devtools') automation = wx.getStorageSync('kaikou.automation-config.v2') || {}
+} catch (error) {
+  automation = {}
+}
 
+module.exports = finalizeConfig(defaults, local, automation)

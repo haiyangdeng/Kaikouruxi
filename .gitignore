@@ -1,8 +1,11 @@
 .DS_Store
+node_modules/
 .env
 .runtime/
 coverage/
 project.private.config.json
 miniprogram/config.local.js
 server/data/runtime-store.json
-
+server/data/*.sqlite*
+server/data/*.migrated-*
+server/data/audio/

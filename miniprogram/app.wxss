@@ -107,3 +107,14 @@ button::after {
   text-align: center;
 }
 
+.service-error {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 36rpx;
+  padding: 34rpx 28rpx;
+  text-align: center;
+}
+
+.service-error button {
+  margin-top: 24rpx;
+}

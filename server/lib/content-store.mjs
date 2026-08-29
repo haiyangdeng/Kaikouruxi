@@ -21,6 +21,10 @@ function validateLesson(lesson) {
     if (!lesson[field] || !String(lesson[field]).trim()) errors.push(`${field} 不能为空`)
   }
   if (!Array.isArray(lesson.keyChunks) || lesson.keyChunks.length < 2) errors.push('至少需要 2 个核心表达')
+  if (!['free', 'premium'].includes(lesson.accessTier || 'free')) errors.push('课程访问级别必须是 free 或 premium')
+  if ((lesson.accessTier || 'free') === 'premium' && !/^[a-z][a-z0-9_-]{2,63}$/.test(lesson.requiredEntitlement || '')) {
+    errors.push('会员课程必须配置有效的权益代码')
+  }
   if (!Array.isArray(lesson.sentences) || lesson.sentences.length < 5 || lesson.sentences.length > 7) {
     errors.push('课程必须包含 5～7 个目标句')
   }
@@ -34,19 +38,37 @@ function validateLesson(lesson) {
     if (String(sentence.target || '').trim().split(/\s+/).length > 30) errors.push(`句子 ${sentence.id} 超过 30 个单词`)
     if (!sentence.audioNormal) errors.push(`句子 ${sentence.id} 缺少标准音频`)
     if (!sentence.partnerAudio) errors.push(`句子 ${sentence.id} 缺少对话音频`)
+    if ((lesson.accessTier || 'free') === 'premium') {
+      for (const field of ['audioNormal', 'audioSlow', 'partnerAudio']) {
+        if (!String(sentence[field] || '').startsWith('/assets/audio/')) {
+          errors.push(`会员课程句子 ${sentence.id} 的 ${field} 必须使用受保护的 /assets/audio/ 路径`)
+        }
+      }
+    }
   }
   return errors
 }
 
 export class ContentStore {
   constructor(options) {
-    this.filePath = options.filePath
+    this.database = options.database
+    this.legacyFilePath = options.legacyFilePath
     this.seedCatalog = options.seedCatalog
     this.store = this.load()
   }
 
   load() {
-    if (fs.existsSync(this.filePath)) return JSON.parse(fs.readFileSync(this.filePath, 'utf8'))
+    const existing = this.database.readDocument('content-store')
+    if (existing) return existing.payload
+
+    if (this.legacyFilePath && fs.existsSync(this.legacyFilePath)) {
+      const legacy = JSON.parse(fs.readFileSync(this.legacyFilePath, 'utf8'))
+      this.persist(legacy)
+      const migratedPath = `${this.legacyFilePath}.migrated-${new Date().toISOString().replace(/[:.]/g, '-')}`
+      fs.renameSync(this.legacyFilePath, migratedPath)
+      return legacy
+    }
+
     const published = enrichCatalog(this.seedCatalog)
     const draft = deepClone(published)
     for (const scene of draft.scenes) {
@@ -58,10 +80,7 @@ export class ContentStore {
   }
 
   persist(value) {
-    fs.mkdirSync(path.dirname(this.filePath), { recursive: true })
-    const temporary = `${this.filePath}.${process.pid}.tmp`
-    fs.writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`)
-    fs.renameSync(temporary, this.filePath)
+    this.database.writeDocument('content-store', value)
   }
 
   save() {

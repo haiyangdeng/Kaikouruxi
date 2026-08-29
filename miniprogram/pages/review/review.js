@@ -3,10 +3,17 @@ const storage = require('../../services/storage')
 
 Page({
   data: {
-    items: []
+    items: [],
+    loading: true,
+    loadError: ''
   },
 
   onShow() {
+    this.loadItems()
+  },
+
+  loadItems() {
+    this.setData({ loading: true, loadError: '' })
     content.getCatalog().then((catalog) => {
       const items = storage.getReviewSentenceIds().map((sentenceId) => {
         const found = content.findSentence(catalog, sentenceId)
@@ -19,7 +26,9 @@ Page({
           favorite: storage.isFavorite(sentenceId)
         }
       }).filter(Boolean).slice(0, 10)
-      this.setData({ items })
+      this.setData({ items, loading: false })
+    }).catch(() => {
+      this.setData({ loading: false, loadError: '复习内容暂时不可用，请检查网络后重试。', items: [] })
     })
   },
 
@@ -33,4 +42,3 @@ Page({
     wx.switchTab({ url: '/pages/courses/courses' })
   }
 })
-

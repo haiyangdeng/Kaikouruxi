@@ -3,6 +3,7 @@ const content = require('../../services/content')
 const evaluator = require('../../services/evaluator')
 const recorder = require('../../services/recorder')
 const storage = require('../../services/storage')
+const session = require('../../services/session')
 
 Page({
   data: {
@@ -30,6 +31,13 @@ Page({
       this.lesson = lesson
       this.turn = 0
       this.showTurn(true)
+    }).catch(() => {
+      wx.showModal({
+        title: '课程暂时不可用',
+        content: '请检查网络后返回重试。',
+        showCancel: false,
+        success: () => wx.navigateBack()
+      })
     })
   },
 
@@ -73,6 +81,7 @@ Page({
       return
     }
     recorder.ensurePermission().then(() => {
+      session.recordConsent('recording_privacy', 'accepted').catch(() => {})
       this.audio.stop()
       this.startedAt = Date.now()
       this.setData({ state: 'recording', result: null, errorMessage: '', recordingSeconds: '0.0' })
@@ -95,6 +104,7 @@ Page({
       return
     }
     const sentence = this.data.sentence
+    const attemptId = storage.createRecordId('attempt')
     this.setData({ state: 'evaluating', recordingSeconds: (recording.durationMs / 1000).toFixed(1) })
     evaluator.evaluate({
       filePath: recording.tempFilePath,
@@ -102,10 +112,14 @@ Page({
       sentenceId: sentence.id,
       target: sentence.target,
       durationMs: recording.durationMs,
-      attemptNumber: storage.attemptsFor(sentence.id).length + 1
+      attemptNumber: storage.attemptsFor(sentence.id).length + 1,
+      attemptId,
+      stage: 'roleplay',
+      activityDate: storage.localDateKey()
     }).then((result) => {
       if (!this.active) return
       storage.recordAttempt({
+        id: attemptId,
         lessonId: this.lesson.id,
         sentenceId: sentence.id,
         stage: 'roleplay',
@@ -155,4 +169,3 @@ Page({
     wx.redirectTo({ url: `/pages/result/result?lessonId=${this.lesson.id}` })
   }
 })
-

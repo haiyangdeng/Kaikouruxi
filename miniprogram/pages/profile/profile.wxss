@@ -126,9 +126,16 @@
 }
 
 .menu-item {
+  align-items: center;
   display: flex;
   font-size: 25rpx;
   justify-content: space-between;
+}
+
+.menu-note {
+  color: var(--muted);
+  font-size: 19rpx;
+  margin-top: 6rpx;
 }
 
 .menu-item.danger {
@@ -141,4 +148,3 @@
   margin: 30rpx 0 20rpx;
   text-align: center;
 }
-

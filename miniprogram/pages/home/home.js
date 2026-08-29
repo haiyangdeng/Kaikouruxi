@@ -9,7 +9,8 @@ Page({
     stats: null,
     scenes: [],
     dailyLesson: null,
-    continueLesson: null
+    continueLesson: null,
+    loadError: ''
   },
 
   onShow() {
@@ -19,16 +20,18 @@ Page({
   loadPage() {
     const profile = storage.getProfile()
     const stats = storage.getStats()
+    this.setData({ loading: true, loadError: '' })
     content.getCatalog().then((catalog) => {
       const lessons = content.flattenLessons(catalog)
-      const unfinished = lessons.find((lesson) => {
+      const accessibleLessons = lessons.filter((lesson) => !lesson.locked)
+      const unfinished = accessibleLessons.find((lesson) => {
         const progress = storage.getProgress(lesson.id)
         return progress && !progress.completed
       })
-      const recommended = lessons.find((lesson) => {
+      const recommended = accessibleLessons.find((lesson) => {
         const progress = storage.getProgress(lesson.id)
         return lesson.difficulty === profile.level && (!progress || !progress.completed)
-      }) || lessons.find((lesson) => !storage.getProgress(lesson.id)) || lessons[0]
+      }) || accessibleLessons.find((lesson) => !storage.getProgress(lesson.id)) || accessibleLessons[0]
 
       this.setData({
         loading: false,
@@ -39,6 +42,8 @@ Page({
         dailyLesson: recommended,
         continueLesson: unfinished || null
       })
+    }).catch(() => {
+      this.setData({ loading: false, profile, stats, loadError: '内容服务暂时不可用，请检查网络后重试。' })
     })
   },
 

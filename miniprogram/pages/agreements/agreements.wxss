@@ -1,0 +1,10 @@
+.tabs { background: #e9e4da; border-radius: 999rpx; display: flex; margin: 30rpx 0 20rpx; padding: 6rpx; }
+.tab { border-radius: 999rpx; color: var(--muted); flex: 1; font-size: 25rpx; padding: 16rpx; text-align: center; }
+.tab.active { background: #fff; color: var(--primary); font-weight: 750; }
+.terms { padding: 30rpx; }
+.terms-title { font-size: 34rpx; font-weight: 820; }
+.terms-meta { color: var(--muted); font-size: 21rpx; line-height: 1.6; margin-top: 9rpx; }
+.clause { color: #545954; font-size: 25rpx; line-height: 1.8; margin-top: 26rpx; }
+.clause text { color: var(--ink); display: block; font-size: 27rpx; font-weight: 750; margin-bottom: 4rpx; }
+.contact-button { margin-top: 24rpx; }
+.legal-note { color: var(--muted); font-size: 20rpx; line-height: 1.6; margin: 22rpx 12rpx; text-align: center; }

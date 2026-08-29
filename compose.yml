@@ -14,6 +14,9 @@ services:
       KAIKOU_HOST: 0.0.0.0
       KAIKOU_PORT: 3100
       KAIKOU_CONTENT_STORE_PATH: /data/runtime-store.json
+      KAIKOU_DATABASE_PATH: /data/kaikou.sqlite
+      KAIKOU_BACKUP_DIRECTORY: /data/backups
+      KAIKOU_AUDIO_DIRECTORY: /data/audio
       KAIKOU_EVALUATION_PROVIDER: self-hosted
       KAIKOU_SPEECH_WORKER_URL: http://speech-worker:8081
     depends_on:
@@ -23,7 +26,6 @@ services:
       - "127.0.0.1:3100:3100"
     volumes:
       - content_data:/data
-      - audio_data:/app/miniprogram/assets/audio
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
       interval: 15s
@@ -91,6 +93,5 @@ services:
 
 volumes:
   content_data:
-  audio_data:
   caddy_data:
   caddy_config:

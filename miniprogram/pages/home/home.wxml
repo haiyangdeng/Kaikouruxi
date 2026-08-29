@@ -9,6 +9,11 @@
 
   <view wx:if="{{loading}}" class="empty">正在准备今天的场景…</view>
 
+  <view wx:elif="{{loadError}}" class="service-error card">
+    <view>{{loadError}}</view>
+    <button class="secondary-button" bindtap="loadPage">重新加载</button>
+  </view>
+
   <block wx:else>
     <view wx:if="{{continueLesson}}" class="continue-card card" bindtap="openLesson" data-id="{{continueLesson.id}}">
       <view class="continue-label">继续上次练习</view>
@@ -16,7 +21,7 @@
       <view class="muted">从上次停下的位置继续</view>
     </view>
 
-    <view class="hero card" bindtap="openLesson" data-id="{{dailyLesson.id}}">
+    <view wx:if="{{dailyLesson}}" class="hero card" bindtap="openLesson" data-id="{{dailyLesson.id}}">
       <view class="hero-glow"></view>
       <view class="pill">{{dailyLesson.difficulty}} · {{dailyLesson.durationMinutes}} 分钟</view>
       <view class="hero-scene">{{dailyLesson.sceneEmoji}} {{dailyLesson.sceneTitle}}</view>
@@ -77,4 +82,3 @@
     <button class="skip-button" bindtap="skipLevel">暂时跳过</button>
   </view>
 </view>
-

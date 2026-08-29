@@ -62,7 +62,7 @@ nav { display: grid; gap: 7px; }
 .topbar { align-items: center; display: flex; justify-content: space-between; }
 .topbar h1 { font-size: 34px; margin: 5px 0 0; }
 .top-actions { display: flex; gap: 10px; }
-.metrics { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); margin: 24px 0; }
+.metrics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 24px 0; }
 .metric { background: var(--paper); border: 1px solid rgba(45, 50, 45, .07); border-radius: 14px; padding: 18px; }
 .metric strong { display: block; font-size: 26px; }
 .metric span { color: var(--muted); font-size: 11px; }
@@ -120,7 +120,64 @@ textarea { line-height: 1.55; resize: vertical; }
 table { border-collapse: collapse; margin-top: 24px; width: 100%; }
 th, td { border-bottom: 1px solid var(--line); font-size: 12px; padding: 13px 10px; text-align: left; }
 th { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+.users-panel { display: grid; gap: 18px; }
+.users-toolbar, .users-layout, .deletion-section { background: var(--paper); border: 1px solid rgba(45, 50, 45, .07); border-radius: 16px; box-shadow: 0 10px 30px rgba(43, 39, 30, .04); }
+.users-toolbar { align-items: center; display: flex; justify-content: space-between; padding: 22px 24px; }
+.users-toolbar h2, .users-toolbar p { margin: 0; }
+.users-toolbar p { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.user-filters { display: grid; gap: 8px; grid-template-columns: minmax(180px, 1fr) 120px auto; }
+.users-layout { display: grid; grid-template-columns: minmax(560px, 1.4fr) minmax(330px, .6fr); overflow: hidden; }
+.user-table-wrap { overflow: auto; padding: 0 20px 20px; }
+.user-row { cursor: pointer; }
+.user-row:hover { background: var(--green-soft); }
+.user-row td:first-child strong, .user-row td:first-child small { display: block; }
+.user-row td:first-child small { color: var(--muted); font-size: 9px; margin-top: 4px; max-width: 135px; overflow: hidden; text-overflow: ellipsis; }
+.status-dot { background: #aaa; border-radius: 50%; display: inline-block; height: 7px; margin-right: 7px; width: 7px; }
+.status-dot.active { background: var(--green); }
+.status-dot.disabled { background: var(--danger); }
+.user-detail { border-left: 1px solid var(--line); min-height: 480px; padding: 24px; }
+.empty-detail { color: var(--muted); padding: 120px 20px; text-align: center; }
+.detail-head { align-items: center; display: flex; justify-content: space-between; }
+.detail-head h3 { font-size: 24px; margin: 9px 0 0; }
+.detail-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; margin: 24px 0; }
+.detail-grid div { background: #f6f3ec; border-radius: 10px; padding: 11px; }
+.detail-grid .wide { grid-column: 1 / -1; }
+.detail-grid dt { color: var(--muted); font-size: 9px; text-transform: uppercase; }
+.detail-grid dd { font-size: 12px; margin: 5px 0 0; overflow-wrap: anywhere; }
+.user-detail h4 { border-top: 1px solid var(--line); font-size: 12px; margin: 20px 0 8px; padding-top: 16px; }
+.detail-list { display: grid; gap: 5px; }
+.detail-list > div { align-items: center; display: grid; font-size: 10px; gap: 8px; grid-template-columns: 1fr auto; padding: 7px 0; }
+.detail-list small { color: var(--muted); grid-column: 1 / -1; }
+.detail-list p { color: var(--muted); font-size: 11px; }
+.deletion-section { padding: 24px; }
+.deletion-section button { padding: 7px 10px; }
+.commerce-panel { display: grid; gap: 18px; }
+.commerce-card { background: var(--paper); border: 1px solid rgba(45, 50, 45, .07); border-radius: 16px; box-shadow: 0 10px 30px rgba(43, 39, 30, .04); overflow: hidden; padding: 24px; }
+.commerce-card > .audit-head { margin-bottom: 18px; }
+.commerce-card .audit-head h2, .commerce-card .audit-head p { margin: 0; }
+.commerce-card .audit-head p { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.commerce-grid { display: grid; gap: 22px; grid-template-columns: minmax(480px, 1fr) minmax(320px, .55fr); }
+.table-wrap { overflow: auto; }
+.table-wrap table, .commerce-card > table { margin-top: 0; }
+.product-form { background: #f6f3ec; border-radius: 13px; display: grid; gap: 13px; padding: 18px; }
+.product-form .form-grid { gap: 12px; }
+.product-row, .order-row { cursor: pointer; }
+.product-row:hover, .order-row:hover { background: var(--green-soft); }
+.product-row td:first-child strong, .product-row td:first-child small { display: block; }
+.product-row td:first-child small { color: var(--muted); font-size: 9px; margin-top: 4px; }
+.product-active, .order-paid, .reconciliation-matched { background: var(--green-soft); color: var(--green); }
+.product-inactive, .order-refunded, .order-closed, .reconciliation-failed { background: #f5e5e2; color: var(--danger); }
+.order-refunding, .order-payment_error, .reconciliation-difference { background: #fff0db; color: #9b5d28; }
+.compact-toolbar { border: 0; box-shadow: none; padding: 0 0 20px; }
+.orders-layout { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .55fr); margin: 0 -24px -24px; }
+.orders-layout > .table-wrap { padding: 0 20px 20px; }
+.order-detail { border-left: 1px solid var(--line); min-height: 420px; min-width: 0; overflow: hidden; padding: 24px; }
+.order-detail dd, .order-detail .detail-list span { overflow-wrap: anywhere; }
+.order-detail h4 { border-top: 1px solid var(--line); font-size: 12px; margin: 20px 0 8px; padding-top: 16px; }
+.reconciliation-actions { align-items: center; display: flex; gap: 8px; }
+.reconciliation-actions input { width: 160px; }
 .toast { background: #20352f; border-radius: 10px; bottom: 30px; color: white; left: 50%; opacity: 0; padding: 12px 18px; pointer-events: none; position: fixed; transform: translate(-50%, 20px); transition: .2s; z-index: 10; }
+.toast.error-toast { background: #9e4337; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 1000px) {
@@ -129,5 +186,7 @@ th { color: var(--muted); font-size: 10px; text-transform: uppercase; }
   .sidebar { padding-left: 12px; padding-right: 12px; }
   .content-layout { grid-template-columns: 250px minmax(0, 1fr); }
   .metrics { grid-template-columns: 1fr 1fr; }
+  .commerce-grid { grid-template-columns: 1fr; }
+  .orders-layout { grid-template-columns: 1fr; }
+  .order-detail { border-left: 0; border-top: 1px solid var(--line); }
 }
-

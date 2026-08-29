@@ -32,6 +32,8 @@
         <div class="brand"><span>开</span><div><strong>开口入戏</strong><small>内容工作室</small></div></div>
         <nav>
           <button class="nav-item active" data-panel="content">课程内容</button>
+          <button class="nav-item" data-panel="users">用户管理</button>
+          <button class="nav-item" data-panel="commerce">经营管理</button>
           <button class="nav-item" data-panel="audit">操作日志</button>
         </nav>
         <div class="sidebar-bottom">
@@ -42,7 +44,7 @@
 
       <section class="workspace">
         <header class="topbar">
-          <div><div class="eyebrow">CONTENT STUDIO</div><h1>课程内容</h1></div>
+          <div><div id="workspaceEyebrow" class="eyebrow">CONTENT STUDIO</div><h1 id="workspaceTitle">课程内容</h1></div>
           <div class="top-actions">
             <button id="newSceneButton" class="secondary">＋ 新场景</button>
             <button id="newLessonButton" class="primary">＋ 新课程</button>
@@ -86,6 +88,8 @@
                   <label>课程目标<input id="goal" required></label>
                   <label>难度<select id="difficulty"><option>A1</option><option>A2</option><option>B1</option></select></label>
                   <label>预计时长（分钟）<input id="durationMinutes" type="number" min="1" max="20" required></label>
+                  <label>访问级别<select id="accessTier"><option value="free">免费课程</option><option value="premium">会员课程</option></select></label>
+                  <label>所需权益代码<input id="requiredEntitlement" value="premium" pattern="[a-z][a-z0-9_-]+"></label>
                   <label class="wide">核心表达（每行一个）<textarea id="keyChunks" rows="3" required></textarea></label>
                 </div>
               </section>
@@ -107,6 +111,73 @@
         <section id="auditPanel" class="audit-panel hidden">
           <div class="audit-head"><div><h2>操作日志</h2><p>登录、编辑、审核、发布、下线和音频上传都会留下记录。</p></div><button id="refreshAudit" class="secondary">刷新</button></div>
           <table><thead><tr><th>时间</th><th>操作者</th><th>操作</th><th>对象</th><th>摘要</th></tr></thead><tbody id="auditBody"></tbody></table>
+        </section>
+
+        <section id="usersPanel" class="users-panel hidden">
+          <div class="users-toolbar">
+            <div><h2>小程序用户</h2><p>仅显示学习和权益摘要，不提供微信身份或原始录音。</p></div>
+            <div class="user-filters">
+              <input id="userSearch" placeholder="输入用户 ID 前缀">
+              <select id="userStatus"><option value="">全部状态</option><option value="active">正常</option><option value="disabled">已禁用</option><option value="deleted">已删除</option></select>
+              <button id="refreshUsers" class="secondary">刷新</button>
+            </div>
+          </div>
+          <div class="users-layout">
+            <div class="user-table-wrap">
+              <table><thead><tr><th>用户</th><th>状态</th><th>水平</th><th>有效开口</th><th>完课</th><th>最近活跃</th></tr></thead><tbody id="userBody"></tbody></table>
+            </div>
+            <aside id="userDetail" class="user-detail"><div class="empty-detail">选择用户查看学习与权益摘要</div></aside>
+          </div>
+          <section id="deletionSection" class="deletion-section hidden">
+            <div class="audit-head"><div><h2>待处理删除申请</h2><p>完成后将删除学习数据、撤销会话并去标识化用户身份。</p></div></div>
+            <table><thead><tr><th>申请时间</th><th>用户 ID</th><th>状态</th><th>操作</th></tr></thead><tbody id="deletionBody"></tbody></table>
+          </section>
+        </section>
+
+        <section id="commercePanel" class="commerce-panel hidden">
+          <section class="commerce-card">
+            <div class="audit-head"><div><h2>会员商品</h2><p>固定期限、非自动续费。修改商品不会改变已有订单快照。</p></div><button id="newProductButton" class="secondary">新建商品</button></div>
+            <div class="commerce-grid">
+              <div class="table-wrap">
+                <table><thead><tr><th>商品</th><th>价格</th><th>期限</th><th>状态</th></tr></thead><tbody id="productBody"></tbody></table>
+              </div>
+              <form id="productForm" class="product-form">
+                <label>商品 ID<input id="productId" pattern="[a-z][a-z0-9_-]{2,63}" required></label>
+                <label>商品名称<input id="productName" maxlength="80" required></label>
+                <label>商品说明<textarea id="productDescription" rows="3" maxlength="500"></textarea></label>
+                <div class="form-grid">
+                  <label>价格（元）<input id="productPrice" type="number" min="0.01" max="100000" step="0.01" required></label>
+                  <label>有效天数<input id="productDuration" type="number" min="1" max="3650" required></label>
+                  <label>权益代码<input id="productEntitlement" value="premium" pattern="[a-z][a-z0-9_-]{2,63}" required></label>
+                  <label>状态<select id="productStatus"><option value="draft">草稿</option><option value="active">在售</option><option value="inactive">已下架</option></select></label>
+                </div>
+                <button type="submit" class="primary">保存商品</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="commerce-card">
+            <div class="users-toolbar compact-toolbar">
+              <div><h2>订单与退款</h2><p>按订单号或用户 ID 前缀搜索；首期只支持整单全额退款。</p></div>
+              <div class="user-filters">
+                <input id="orderSearch" placeholder="订单号或用户 ID">
+                <select id="orderStatus"><option value="">全部状态</option><option value="pending">待支付</option><option value="paid">已支付</option><option value="payment_error">支付异常</option><option value="refunding">退款中</option><option value="refunded">已退款</option><option value="closed">已关闭</option></select>
+                <button id="refreshOrders" class="secondary">刷新</button>
+              </div>
+            </div>
+            <div class="orders-layout">
+              <div class="table-wrap"><table><thead><tr><th>订单号</th><th>用户</th><th>商品</th><th>金额</th><th>状态</th><th>创建时间</th></tr></thead><tbody id="orderBody"></tbody></table></div>
+              <aside id="orderDetail" class="order-detail"><div class="empty-detail">选择订单查看支付、权益和退款关联</div></aside>
+            </div>
+          </section>
+
+          <section class="commerce-card">
+            <div class="audit-head">
+              <div><h2>每日对账</h2><p>对比微信交易账单与本地支付交易；发现差异只告警，不自动改账。</p></div>
+              <div class="reconciliation-actions"><input id="reconciliationDate" type="date"><button id="runReconciliation" class="primary">执行对账</button><button id="refreshReconciliations" class="secondary">刷新</button></div>
+            </div>
+            <table><thead><tr><th>日期</th><th>微信金额</th><th>本地金额</th><th>差异</th><th>状态</th><th>完成时间</th></tr></thead><tbody id="reconciliationBody"></tbody></table>
+          </section>
         </section>
       </section>
     </main>

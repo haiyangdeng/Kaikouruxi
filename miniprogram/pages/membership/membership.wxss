@@ -1,0 +1,30 @@
+.intro { font-size: 24rpx; line-height: 1.65; margin-top: 14rpx; }
+.development-tip { background: #fff0d9; border-radius: 16rpx; color: #955c27; font-size: 22rpx; margin-top: 24rpx; padding: 18rpx 22rpx; }
+.error-card { color: #a54739; margin-top: 28rpx; padding: 28rpx; }
+.membership-status { align-items: center; background: #263f37; color: #fff; display: flex; justify-content: space-between; margin-top: 28rpx; padding: 30rpx; }
+.membership-status.active { background: linear-gradient(135deg, #174e41, #2f8169); }
+.status-label { color: #a9c9be; font-size: 21rpx; letter-spacing: 3rpx; }
+.status-title { font-size: 38rpx; font-weight: 820; margin-top: 10rpx; }
+.status-note { color: #d2e1dc; font-size: 23rpx; margin-top: 8rpx; }
+.status-mark { align-items: center; background: rgba(255,255,255,.12); border-radius: 50%; display: flex; font-size: 36rpx; height: 82rpx; justify-content: center; width: 82rpx; }
+.product-list, .order-list { display: grid; gap: 16rpx; }
+.product-card { align-items: center; display: flex; gap: 20rpx; justify-content: space-between; padding: 26rpx; }
+.product-copy { min-width: 0; }
+.product-name, .order-name { font-size: 30rpx; font-weight: 780; }
+.product-description { color: var(--muted); font-size: 22rpx; line-height: 1.5; margin-top: 7rpx; }
+.product-term { color: var(--primary); font-size: 20rpx; margin-top: 10rpx; }
+.product-action { flex: none; text-align: right; }
+.product-price { color: #b66a31; font-size: 34rpx; font-weight: 850; }
+.buy-button { font-size: 24rpx; line-height: 66rpx; margin-top: 10rpx; min-width: 130rpx; }
+.service-note { color: var(--muted); font-size: 22rpx; line-height: 1.9; margin-top: 22rpx; padding: 24rpx 26rpx; }
+.service-title { color: var(--ink); font-size: 27rpx; font-weight: 750; margin-bottom: 5rpx; }
+.agreement-links { display: flex; gap: 30rpx; margin-top: 8rpx; }
+.agreement-links text { color: var(--primary); font-weight: 700; }
+.order-card { padding: 24rpx 26rpx; }
+.order-status { color: var(--muted); font-size: 22rpx; font-weight: 700; }
+.status-paid { color: var(--primary); }
+.status-refunded, .status-closed { color: #8a8984; }
+.status-refunding { color: #a76631; }
+.order-meta { color: var(--muted); font-size: 22rpx; margin-top: 12rpx; }
+.order-number { color: #aaa69e; font-size: 18rpx; margin-top: 8rpx; overflow-wrap: anywhere; }
+.continue-button { font-size: 24rpx; line-height: 70rpx; margin-top: 18rpx; }

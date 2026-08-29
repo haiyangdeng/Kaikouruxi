@@ -1,6 +1,7 @@
 const bundledCatalog = require('../data/catalog')
 const config = require('../config')
 const catalogUtils = require('../utils/catalog')
+const session = require('./session')
 
 let cache = null
 
@@ -21,7 +22,7 @@ function resolveRemoteAssets(catalog) {
 }
 
 function requestCatalog() {
-  return new Promise((resolve, reject) => {
+  return session.ensureSession().catch(() => null).then(() => new Promise((resolve, reject) => {
     if (!config.apiBaseUrl) {
       reject(new Error('API 地址未配置'))
       return
@@ -29,6 +30,7 @@ function requestCatalog() {
     wx.request({
       url: `${config.apiBaseUrl}/api/catalog`,
       method: 'GET',
+      header: session.authorizationHeader(),
       timeout: config.requestTimeoutMs,
       success(response) {
         if (response.statusCode >= 200 && response.statusCode < 300 && response.data && response.data.scenes) {
@@ -39,7 +41,7 @@ function requestCatalog() {
       },
       fail: reject
     })
-  })
+  }))
 }
 
 function getCatalog(options) {
@@ -54,7 +56,8 @@ function getCatalog(options) {
       cache = catalogUtils.publishedCatalog(remote)
       return cache
     })
-    .catch(() => {
+    .catch((error) => {
+      if (!config.allowBundledFallback) throw error
       cache = catalogUtils.publishedCatalog(bundledCatalog)
       return cache
     })
@@ -64,9 +67,14 @@ function getLesson(lessonId) {
   return getCatalog().then((catalog) => catalogUtils.findLesson(catalog, lessonId))
 }
 
+function clearCache() {
+  cache = null
+}
+
 module.exports = {
   findSentence: catalogUtils.findSentence,
   flattenLessons: catalogUtils.flattenLessons,
+  clearCache,
   getCatalog,
   getLesson
 }

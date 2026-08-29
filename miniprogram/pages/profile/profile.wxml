@@ -34,12 +34,19 @@
     </view>
   </view>
 
+  <view class="section-title">会员服务</view>
+  <view class="menu card">
+    <view class="menu-item" bindtap="openMembership"><view><text>会员与订单</text><view class="menu-note">{{membershipLabel}}</view></view><text>›</text></view>
+    <view class="menu-item" data-section="service" bindtap="openAgreement"><text>会员服务协议</text><text>›</text></view>
+    <view class="menu-item" data-section="refund" bindtap="openAgreement"><text>退款说明</text><text>›</text></view>
+  </view>
+
   <view class="section-title">数据与隐私</view>
   <view class="menu card">
     <view class="menu-item" bindtap="openPrivacy"><text>小程序隐私保护指引</text><text>›</text></view>
     <view class="menu-item danger" bindtap="resetLearning"><text>清除本地学习记录</text><text>›</text></view>
+    <view class="menu-item danger" bindtap="requestDeletion"><text>申请删除账号数据</text><text>›</text></view>
   </view>
 
   <view class="build-note">内测开发版 · 原始录音默认不长期保存</view>
 </view>
-

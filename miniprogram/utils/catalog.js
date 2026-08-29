@@ -27,7 +27,12 @@ function publishedCatalog(catalog) {
   next.scenes = next.scenes
     .filter((scene) => scene.status === 'published')
     .map((scene) => Object.assign({}, scene, {
-      lessons: (scene.lessons || []).filter((lesson) => lesson.status === 'published')
+      lessons: (scene.lessons || []).filter((lesson) => lesson.status === 'published').map((lesson) => Object.assign({
+        accessTier: 'free',
+        requiredEntitlement: 'premium',
+        locked: false,
+        sentenceCount: (lesson.sentences || []).length
+      }, lesson))
     }))
     .filter((scene) => scene.lessons.length > 0)
   return next
@@ -39,4 +44,3 @@ module.exports = {
   flattenLessons,
   publishedCatalog
 }
-

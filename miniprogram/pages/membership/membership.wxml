@@ -1,0 +1,59 @@
+<view class="page membership-page">
+  <view class="eyebrow">MEMBERSHIP</view>
+  <view class="title">把喜欢的场景，多演几遍</view>
+  <view class="intro muted">固定期限会员，不自动续费。订单、权益和退款状态均以服务端记录为准。</view>
+
+  <view wx:if="{{paymentMock}}" class="development-tip">开发环境 · 当前使用模拟支付，不会产生真实扣款</view>
+  <view wx:if="{{loading}}" class="empty">正在读取会员与订单…</view>
+  <view wx:elif="{{error}}" class="error-card card">{{error}}</view>
+
+  <block wx:else>
+    <view class="membership-status card {{activeEntitlement ? 'active' : ''}}">
+      <view>
+        <view class="status-label">当前状态</view>
+        <view class="status-title">{{activeEntitlement ? '会员有效' : '免费用户'}}</view>
+        <view class="status-note" wx:if="{{activeEntitlement}}">有效至 {{activeEntitlement.endsLabel}}</view>
+        <view class="status-note" wx:else>免费课程可正常学习</view>
+      </view>
+      <view class="status-mark">{{activeEntitlement ? '✓' : '开'}}</view>
+    </view>
+
+    <view class="section-title">选择固定期限</view>
+    <view class="product-list">
+      <view wx:for="{{products}}" wx:key="id" class="product-card card">
+        <view class="product-copy">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-description">{{item.description || '解锁全部会员课程'}}</view>
+          <view class="product-term">{{item.durationDays}} 天 · 到期即止 · 不自动续费</view>
+        </view>
+        <view class="product-action">
+          <view class="product-price">{{item.priceLabel}}</view>
+          <button class="primary-button buy-button" loading="{{purchasingId === item.id}}" disabled="{{purchasingId !== ''}}" data-id="{{item.id}}" bindtap="buy">购买</button>
+        </view>
+      </view>
+      <view wx:if="{{!products.length}}" class="empty card">暂无在售会员商品</view>
+    </view>
+
+    <view class="service-note card">
+      <view class="service-title">购买说明</view>
+      <view>· 权益从当前会员到期日继续顺延</view>
+      <view>· 首期仅支持整单全额退款</view>
+      <view>· 支付取消后可在下方继续支付</view>
+      <view class="agreement-links"><text data-section="service" bindtap="openAgreement">会员服务协议</text><text data-section="refund" bindtap="openAgreement">退款说明</text></view>
+    </view>
+
+    <view class="section-title">我的订单</view>
+    <view class="order-list">
+      <view wx:for="{{orders}}" wx:key="id" class="order-card card">
+        <view class="row space-between">
+          <view class="order-name">{{item.productName}}</view>
+          <view class="order-status status-{{item.status}}">{{item.statusLabel}}</view>
+        </view>
+        <view class="order-meta">{{item.createdLabel}} · {{item.priceLabel}}</view>
+        <view class="order-number">{{item.outTradeNo}}</view>
+        <button wx:if="{{item.canContinuePayment}}" class="secondary-button continue-button" loading="{{purchasingId === item.id}}" disabled="{{purchasingId !== ''}}" data-id="{{item.id}}" bindtap="continuePayment">继续支付</button>
+      </view>
+      <view wx:if="{{!orders.length}}" class="empty card">还没有订单</view>
+    </view>
+  </block>
+</view>

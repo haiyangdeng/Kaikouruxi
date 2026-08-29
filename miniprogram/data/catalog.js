@@ -142,7 +142,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         },
         {
           "id": "coffee-fix-order",
@@ -269,7 +271,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         }
       ]
     },
@@ -406,7 +410,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         },
         {
           "id": "meeting-keep-talking",
@@ -533,7 +539,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         }
       ]
     },
@@ -670,7 +678,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         },
         {
           "id": "smalltalk-weather",
@@ -797,7 +807,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         }
       ]
     },
@@ -934,7 +946,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         },
         {
           "id": "invitation-decline",
@@ -1061,7 +1075,9 @@ module.exports = {
                 "releaseAllowed": false
               }
             }
-          ]
+          ],
+          "accessTier": "free",
+          "requiredEntitlement": "premium"
         }
       ]
     }

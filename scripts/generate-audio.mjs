@@ -11,6 +11,7 @@ const targetVoice = availableVoices.includes('Samantha') ? 'Samantha' : 'Alex'
 const partnerVoice = availableVoices.includes('Daniel') ? 'Daniel' : targetVoice
 const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'kaikou-audio-'))
 let generated = 0
+let skippedPremium = 0
 
 fs.mkdirSync(audioDirectory, { recursive: true })
 
@@ -39,7 +40,11 @@ function render(id, kind, text, voice) {
 }
 
 try {
-  for (const { sentence } of flattenSentences(readCatalog())) {
+  for (const { lesson, sentence } of flattenSentences(readCatalog())) {
+    if ((lesson.accessTier || 'free') === 'premium') {
+      skippedPremium += 1
+      continue
+    }
     render(sentence.id, 'target', sentence.target, targetVoice)
     render(sentence.id, 'partner', sentence.partnerLine, partnerVoice)
   }
@@ -48,4 +53,5 @@ try {
 }
 
 console.log(`开发音频已就绪：新生成 ${generated} 个文件，目录 ${path.relative(projectRoot, audioDirectory)}`)
+if (skippedPremium) console.log(`已跳过 ${skippedPremium} 个会员目标句；会员音频请通过后台上传到服务端持久目录。`)
 console.log('注意：系统语音仅用于本地原型，公开发布前必须替换为具有商业授权的音频。')

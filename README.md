@@ -8,6 +8,9 @@
 - 可录音、试听、重复练习，并通过自托管英文识别与本地规则获得反馈。
 - 包含模仿跟读、提示复述、固定脚本角色对话和课程结算。
 - 本地 API 与管理后台支持草稿、审核、发布、下线和审计。
+- 二期支持微信用户会话、跨设备学习同步、用户管理与删除申请。
+- 支持固定期限非自动续费会员、商品/订单/权益、微信支付 v3、全额退款和每日对账。
+- 内置查单补偿、数据库租约、完整性备份、异机上传和 Webhook 告警，按一人维护设计。
 - 正式评分不调用按次收费的云语音服务；页面明确说明它不是专业音素测评。
 
 ## 本地启动
@@ -44,7 +47,7 @@ npm run open:wechat
 
 ## 配置
 
-复制 `miniprogram/config.example.js` 为 `miniprogram/config.local.js` 可以切换 API 和评测模式。生产环境使用 `evaluationMode: 'remote'`；录音只上传到自己的 API。
+复制 `miniprogram/config.example.js` 为 `miniprogram/config.local.js` 可以切换 API 和评测模式。`isDevelopment: false` 时会强制使用 HTTPS API、微信登录、远程评分并关闭内置内容回退；录音只上传到自己的 API。上线前仍须填写真实的 `operatorName`。
 
 ## 内容与开发音频
 
@@ -61,4 +64,10 @@ npm run generate:audio
 
 - [产品需求文档](docs/PRD-v1.md)
 - [技术设计](docs/TECHNICAL-DESIGN-v1.md)
+- [二期产品需求文档](docs/PRD-v2.md)
+- [二期技术设计](docs/TECHNICAL-DESIGN-v2.md)
+- [二期部署与开通手册](docs/DEPLOYMENT-v2.md)
+- [一人运维手册](docs/OPERATIONS-v2.md)
+- [二期上线清单](docs/GO-LIVE-CHECKLIST-v2.md)
+- [隐私保护指引填写底稿](docs/PRIVACY-NOTICE-DRAFT.md)
 - [环境接入与发布前验收](docs/SETUP.md)

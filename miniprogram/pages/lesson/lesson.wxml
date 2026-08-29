@@ -1,4 +1,15 @@
-<view class="page" wx:if="{{lesson}}">
+<view class="page" wx:if="{{loading}}">
+  <view class="empty">正在加载课程…</view>
+</view>
+
+<view class="page" wx:elif="{{loadError}}">
+  <view class="service-error card">
+    <view>{{loadError}}</view>
+    <button class="secondary-button" bindtap="loadLesson">重新加载</button>
+  </view>
+</view>
+
+<view class="page" wx:elif="{{lesson}}">
   <view class="scene-line">{{lesson.sceneEmoji}} {{lesson.sceneTitle}} · {{lesson.difficulty}}</view>
   <view class="title">{{lesson.title}}</view>
 
@@ -13,7 +24,7 @@
     <view class="goal-icon">✓</view>
     <view>
       <view class="goal-title">{{lesson.goal}}</view>
-      <view class="muted goal-meta">{{lesson.sentences.length}} 个目标句 · 约 {{lesson.durationMinutes}} 分钟</view>
+      <view class="muted goal-meta">{{lesson.sentenceCount || lesson.sentences.length}} 个目标句 · 约 {{lesson.durationMinutes}} 分钟</view>
     </view>
   </view>
 
@@ -36,4 +47,3 @@
   <button class="primary-button start-button" bindtap="startLesson">{{buttonText}}</button>
   <view class="privacy-note">首次开口时才会请求麦克风权限</view>
 </view>
-

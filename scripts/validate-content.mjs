@@ -1,4 +1,6 @@
-import { enrichCatalog, flattenLessons, flattenSentences, readCatalog } from './content-utils.mjs'
+import fs from 'node:fs'
+import path from 'node:path'
+import { enrichCatalog, flattenLessons, flattenSentences, projectRoot, readCatalog } from './content-utils.mjs'
 
 const errors = []
 const ids = new Set()
@@ -47,6 +49,14 @@ for (const { lesson, sentence } of flattenSentences(catalog)) {
   if (!lesson.keyChunks.includes(sentence.keyChunk) && lesson.keyChunks.length < 2) {
     errors.push(`${lesson.id} 至少需要两个课程核心表达`)
   }
+  if ((lesson.accessTier || 'free') === 'premium') {
+    for (const field of ['audioNormal', 'audioSlow', 'partnerAudio']) {
+      const asset = String(sentence[field] || '')
+      if (!asset.startsWith('/assets/audio/')) continue
+      const bundledPath = path.join(projectRoot, 'miniprogram', asset)
+      if (fs.existsSync(bundledPath)) errors.push(`${sentence.id} 的会员音频不得进入小程序包：${asset}`)
+    }
+  }
 }
 
 const lessonCount = flattenLessons(catalog).length
@@ -59,4 +69,3 @@ if (errors.length) {
 }
 
 console.log(`内容校验通过：${catalog.scenes.length} 个场景、${lessonCount} 节课、${sentenceCount} 个目标句`)
-

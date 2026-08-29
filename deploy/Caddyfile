@@ -12,7 +12,7 @@ api.kaikouruxi.top {
 	encode zstd gzip
 
 	@public {
-		path /api/health /api/catalog /api/evaluations /assets/audio/*
+		path /api/health /api/catalog /api/products /api/auth/* /api/me/* /api/orders /api/orders/* /api/evaluations /api/payments/wechat/* /assets/audio/*
 	}
 
 	handle @public {

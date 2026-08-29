@@ -14,6 +14,8 @@ export function enrichCatalog(source) {
   const catalog = structuredClone(source)
   for (const scene of catalog.scenes) {
     for (const lesson of scene.lessons) {
+      lesson.accessTier = lesson.accessTier || 'free'
+      lesson.requiredEntitlement = lesson.requiredEntitlement || 'premium'
       for (const sentence of lesson.sentences) {
         sentence.audioNormal = sentence.audioNormal || `/assets/audio/${sentence.id}-target.m4a`
         sentence.audioSlow = sentence.audioSlow || sentence.audioNormal
@@ -23,6 +25,20 @@ export function enrichCatalog(source) {
           releaseAllowed: catalog.audioPolicy.releaseAllowed
         }
       }
+    }
+  }
+  return catalog
+}
+
+export function createBundledCatalog(source) {
+  const catalog = structuredClone(source)
+  for (const scene of catalog.scenes || []) {
+    for (const lesson of scene.lessons || []) {
+      if ((lesson.accessTier || 'free') !== 'premium') continue
+      lesson.sentenceCount = (lesson.sentences || []).length
+      lesson.sentences = []
+      lesson.keyChunks = []
+      lesson.locked = true
     }
   }
   return catalog

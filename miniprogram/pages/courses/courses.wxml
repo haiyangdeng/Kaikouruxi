@@ -3,14 +3,21 @@
   <view class="title">把英语放回生活里</view>
   <view class="intro muted">每节课只完成一个具体任务，5～8 分钟说完一场。</view>
 
-  <scroll-view class="filters" scroll-x enhanced show-scrollbar="{{false}}">
+  <view wx:if="{{loading}}" class="empty">正在加载课程…</view>
+
+  <view wx:elif="{{loadError}}" class="service-error card">
+    <view>{{loadError}}</view>
+    <button class="secondary-button" bindtap="loadCatalog">重新加载</button>
+  </view>
+
+  <scroll-view wx:else class="filters" scroll-x enhanced show-scrollbar="{{false}}">
     <view class="filter-row">
       <view class="filter {{selectedSceneId === 'all' ? 'active' : ''}}" data-id="all" bindtap="selectScene">全部</view>
       <view wx:for="{{scenes}}" wx:key="id" class="filter {{selectedSceneId === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectScene">{{item.emoji}} {{item.title}}</view>
     </view>
   </scroll-view>
 
-  <view class="lesson-list">
+  <view wx:if="{{!loading && !loadError}}" class="lesson-list">
     <view wx:for="{{lessons}}" wx:key="id" class="lesson-card card" data-id="{{item.id}}" bindtap="openLesson">
       <view class="row space-between">
         <view class="scene-label">{{item.sceneEmoji}} {{item.sceneTitle}}</view>
@@ -23,9 +30,8 @@
         <text>·</text>
         <text>{{item.durationMinutes}} 分钟</text>
         <text>·</text>
-        <text>{{item.sentences.length}} 个表达</text>
+        <text>{{item.sentenceCount || item.sentences.length}} 个表达</text>
       </view>
     </view>
   </view>
 </view>
-

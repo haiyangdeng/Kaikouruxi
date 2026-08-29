@@ -1,0 +1,31 @@
+<view class="page agreement-page">
+  <view class="eyebrow">TERMS</view>
+  <view class="title">服务与退款说明</view>
+  <view class="tabs">
+    <view class="tab {{section === 'service' ? 'active' : ''}}" data-section="service" bindtap="switchSection">会员服务</view>
+    <view class="tab {{section === 'refund' ? 'active' : ''}}" data-section="refund" bindtap="switchSection">退款说明</view>
+  </view>
+
+  <view wx:if="{{section === 'service'}}" class="terms card">
+    <view class="terms-title">会员服务协议要点</view>
+    <view class="terms-meta">经营者：{{operatorName}} · 生效日期：{{effectiveDate}}</view>
+    <view class="clause"><text>1. 服务内容</text>会员用于解锁标记为会员课程的学习内容。口语评分仅作练习反馈，不属于专业语言能力鉴定。</view>
+    <view class="clause"><text>2. 固定期限</text>所有会员商品均为一次购买、固定期限，到期即止，不会自动续费。再次购买时，期限从现有有效期结束时间继续顺延。</view>
+    <view class="clause"><text>3. 账号与使用</text>会员权益与当前微信账号对应，仅供本人正常学习使用。不得利用服务攻击系统、绕过访问控制或从事违法活动。</view>
+    <view class="clause"><text>4. 支付与订单</text>价格、期限以确认购买时的订单页面为准。小程序支付回调不直接代表最终入账，订单状态以服务端与微信支付确认结果为准。</view>
+    <view class="clause"><text>5. 服务调整</text>课程可能因内容维护、安全或合规需要更新；已购固定期限和合法权益不因单纯内容更新而被缩短。</view>
+    <view class="clause"><text>6. 个人信息</text>身份、学习数据、录音处理和删除申请见微信小程序隐私保护指引。</view>
+  </view>
+
+  <view wx:else class="terms card">
+    <view class="terms-title">退款说明</view>
+    <view class="terms-meta">当前版本仅处理整单全额退款，不支持部分退款。</view>
+    <view class="clause"><text>1. 如何申请</text>请通过下方客服入口提供商户订单号和退款原因。请勿向客服发送支付密码、验证码或完整身份凭证。</view>
+    <view class="clause"><text>2. 审核处理</text>经营者将结合订单状态、权益使用情况、购买时承诺及适用法律处理。重复扣款、错误扣款或依法应退款的情形不受内部流程限制。</view>
+    <view class="clause"><text>3. 退款结果</text>退款申请提交微信支付后仅表示已受理，最终以退款状态通知或主动查询结果为准。退款成功后对应权益会撤回，款项按原支付路径退回。</view>
+    <view class="clause"><text>4. 订单保留</text>为完成退款、对账和法定义务，支付记录可能在账号数据删除后以去标识化方式保留最小必要字段。</view>
+  </view>
+
+  <button class="secondary-button contact-button" open-type="contact">联系客服</button>
+  <view class="legal-note">本页面为产品内说明；经营者信息、适用规则和正式文本应在发布前完成复核。</view>
+</view>

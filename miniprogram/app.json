@@ -8,6 +8,9 @@
     "pages/practice/practice",
     "pages/roleplay/roleplay",
     "pages/result/result"
+    ,
+    "pages/membership/membership",
+    "pages/agreements/agreements"
   ],
   "window": {
     "navigationBarTitleText": "开口入戏",
@@ -49,4 +52,3 @@
   "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json"
 }
-
