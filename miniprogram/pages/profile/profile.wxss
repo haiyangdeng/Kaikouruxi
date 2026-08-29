@@ -1,0 +1,144 @@
+.stats-card {
+  margin-top: 30rpx;
+  padding: 28rpx;
+}
+
+.big-stat {
+  border-bottom: 2rpx solid var(--line);
+  padding-bottom: 24rpx;
+  text-align: center;
+}
+
+.big-value {
+  color: var(--primary);
+  font-size: 70rpx;
+  font-weight: 880;
+}
+
+.big-label {
+  color: var(--muted);
+  font-size: 23rpx;
+}
+
+.small-stats {
+  display: flex;
+  padding-top: 24rpx;
+}
+
+.small-stats view {
+  flex: 1;
+  text-align: center;
+}
+
+.small-stats text,
+.small-stats label {
+  display: block;
+}
+
+.small-stats text {
+  font-size: 34rpx;
+  font-weight: 820;
+}
+
+.small-stats label {
+  color: var(--muted);
+  font-size: 20rpx;
+  margin-top: 4rpx;
+}
+
+.level-grid {
+  display: grid;
+  gap: 12rpx;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.level-card {
+  padding: 22rpx 12rpx;
+  text-align: center;
+}
+
+.level-card.active {
+  background: #e4f1eb;
+  border-color: var(--primary);
+}
+
+.level-value {
+  font-size: 30rpx;
+  font-weight: 850;
+}
+
+.level-label {
+  color: var(--muted);
+  font-size: 18rpx;
+  margin-top: 5rpx;
+}
+
+.settings,
+.menu {
+  overflow: hidden;
+}
+
+.setting-row,
+.menu-item {
+  padding: 24rpx 26rpx;
+}
+
+.setting-row + .setting-row,
+.menu-item + .menu-item {
+  border-top: 2rpx solid var(--line);
+}
+
+.setting-title {
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.setting-note {
+  color: var(--muted);
+  font-size: 20rpx;
+  margin-top: 5rpx;
+}
+
+.speed-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.speed-options {
+  background: #f0ece4;
+  border-radius: 999rpx;
+  display: flex;
+  padding: 5rpx;
+}
+
+.speed {
+  border-radius: 999rpx;
+  color: var(--muted);
+  font-size: 21rpx;
+  padding: 10rpx 18rpx;
+}
+
+.speed.active {
+  background: #fff;
+  color: var(--primary);
+  font-weight: 750;
+}
+
+.menu-item {
+  display: flex;
+  font-size: 25rpx;
+  justify-content: space-between;
+}
+
+.menu-item.danger {
+  color: #ae4e3e;
+}
+
+.build-note {
+  color: var(--muted);
+  font-size: 19rpx;
+  margin: 30rpx 0 20rpx;
+  text-align: center;
+}
+

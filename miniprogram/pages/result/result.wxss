@@ -1,0 +1,109 @@
+.result-page {
+  padding-top: 50rpx;
+}
+
+.confetti {
+  color: var(--accent);
+  font-size: 52rpx;
+  margin-bottom: 10rpx;
+  text-align: center;
+}
+
+.center {
+  text-align: center;
+}
+
+.lesson-name {
+  color: var(--muted);
+  font-size: 25rpx;
+  margin-top: 14rpx;
+  text-align: center;
+}
+
+.stars {
+  margin-top: 26rpx;
+  text-align: center;
+}
+
+.star {
+  color: #d9d4ca;
+  font-size: 66rpx;
+  margin: 0 8rpx;
+}
+
+.star.filled {
+  color: #f1a653;
+  text-shadow: 0 6rpx 14rpx rgba(217, 125, 42, 0.2);
+}
+
+.star-note {
+  color: var(--muted);
+  font-size: 20rpx;
+  margin-top: 4rpx;
+  text-align: center;
+}
+
+.summary {
+  display: flex;
+  margin-top: 32rpx;
+  padding: 26rpx 12rpx;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-value {
+  font-size: 40rpx;
+  font-weight: 850;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 20rpx;
+  margin-top: 5rpx;
+}
+
+.summary-divider {
+  background: var(--line);
+  height: 60rpx;
+  width: 2rpx;
+}
+
+.takeaways {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 28rpx;
+}
+
+.takeaway {
+  align-items: center;
+  display: flex;
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  padding: 22rpx 26rpx;
+}
+
+.takeaway-number {
+  color: #b97035;
+  font-family: -apple-system, sans-serif;
+  font-size: 19rpx;
+  margin-right: 22rpx;
+}
+
+.bottom-actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 16rpx;
+}
+
+.bottom-actions button {
+  flex: 1;
+  font-size: 23rpx;
+  line-height: 72rpx;
+  margin: 0;
+}
+

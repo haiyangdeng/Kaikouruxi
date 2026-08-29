@@ -1,0 +1,39 @@
+<view class="page" wx:if="{{lesson}}">
+  <view class="scene-line">{{lesson.sceneEmoji}} {{lesson.sceneTitle}} · {{lesson.difficulty}}</view>
+  <view class="title">{{lesson.title}}</view>
+
+  <view class="story card">
+    <view class="story-label">今晚的剧情</view>
+    <view class="story-text">{{lesson.story}}</view>
+    <view class="role-line">你扮演：<text>{{lesson.role}}</text></view>
+  </view>
+
+  <view class="section-title">这一场，你会做到</view>
+  <view class="goal card">
+    <view class="goal-icon">✓</view>
+    <view>
+      <view class="goal-title">{{lesson.goal}}</view>
+      <view class="muted goal-meta">{{lesson.sentences.length}} 个目标句 · 约 {{lesson.durationMinutes}} 分钟</view>
+    </view>
+  </view>
+
+  <view class="section-title">先认识三个表达</view>
+  <view class="chunks">
+    <view wx:for="{{lesson.keyChunks}}" wx:key="*this" class="chunk card">
+      <view class="chunk-number">0{{index + 1}}</view>
+      <view class="chunk-text">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="stages card">
+    <view class="stage"><text>1</text> 模仿跟读</view>
+    <view class="stage-line"></view>
+    <view class="stage"><text>2</text> 提示复述</view>
+    <view class="stage-line"></view>
+    <view class="stage"><text>3</text> 角色对话</view>
+  </view>
+
+  <button class="primary-button start-button" bindtap="startLesson">{{buttonText}}</button>
+  <view class="privacy-note">首次开口时才会请求麦克风权限</view>
+</view>
+

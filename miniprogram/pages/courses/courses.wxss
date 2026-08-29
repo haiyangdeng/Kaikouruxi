@@ -1,0 +1,82 @@
+.intro {
+  line-height: 1.6;
+  margin-top: 14rpx;
+}
+
+.filters {
+  margin: 34rpx -28rpx 24rpx;
+  white-space: nowrap;
+  width: auto;
+}
+
+.filter-row {
+  display: inline-flex;
+  gap: 14rpx;
+  padding: 0 28rpx;
+}
+
+.filter {
+  background: var(--paper);
+  border: 2rpx solid var(--line);
+  border-radius: 999rpx;
+  color: var(--muted);
+  font-size: 24rpx;
+  padding: 14rpx 22rpx;
+}
+
+.filter.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.lesson-card {
+  padding: 26rpx;
+}
+
+.scene-label {
+  color: var(--primary);
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.status {
+  background: #f1ede5;
+  border-radius: 999rpx;
+  color: var(--muted);
+  font-size: 20rpx;
+  padding: 8rpx 14rpx;
+}
+
+.status.done {
+  background: #e5f2ec;
+  color: var(--primary);
+}
+
+.lesson-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  margin-top: 18rpx;
+}
+
+.lesson-goal {
+  color: #555b56;
+  font-size: 25rpx;
+  line-height: 1.5;
+  margin-top: 10rpx;
+}
+
+.lesson-meta {
+  color: var(--muted);
+  display: flex;
+  font-size: 22rpx;
+  gap: 10rpx;
+  margin-top: 20rpx;
+}
+

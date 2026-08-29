@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.runtime
+node_modules
+coverage
+project.private.config.json
+miniprogram/config.local.js
+tests
+docs

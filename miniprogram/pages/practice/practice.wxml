@@ -1,0 +1,88 @@
+<view class="page practice-page" wx:if="{{sentence}}">
+  <view class="row space-between progress-head">
+    <view>
+      <view class="eyebrow">{{stageTitle}}</view>
+      <view class="progress-label">第 {{position + 1}} / {{stageCount}} 句</view>
+    </view>
+    <view class="stage-badge">{{lesson.sceneEmoji}} {{lesson.sceneTitle}}</view>
+  </view>
+  <view class="progress-track"><view class="progress-fill" style="width: {{progressPercent}}%;"></view></view>
+
+  <view class="partner-bubble">
+    <view class="speaker">对方</view>
+    <view class="partner-line">{{sentence.partnerLine}}</view>
+  </view>
+
+  <view class="sentence-card card">
+    <view class="row space-between">
+      <view class="speaker you">轮到你</view>
+      <view class="favorite" bindtap="toggleFavorite">{{isFavorite ? '★ 已收藏' : '☆ 收藏'}}</view>
+    </view>
+    <view wx:if="{{showTarget}}" class="target">{{sentence.target}}</view>
+    <view wx:else class="hidden-target" bindtap="revealTarget">点击查看英文提示</view>
+    <view class="translation">{{sentence.translation}}</view>
+    <view class="key-chunk">表达块 · {{sentence.keyChunk}}</view>
+    <view class="usage">{{sentence.usageNote}}</view>
+    <view class="audio-actions">
+      <button class="audio-button" bindtap="playNormal">▶ 标准语速</button>
+      <button class="audio-button" bindtap="playSlow">◷ 慢速 0.8×</button>
+    </view>
+  </view>
+
+  <view wx:if="{{isMockMode}}" class="dev-banner">开发模式 · 当前评分用于验证流程，不代表真实发音水平</view>
+  <view wx:else class="evaluation-note">本地规则评分 · 不调用付费云服务，结果用于练习反馈</view>
+
+  <view class="record-card card {{recordingState === 'recording' ? 'is-recording' : ''}}">
+    <view wx:if="{{recordingState === 'recording'}}" class="recording-status">正在听你说 · {{recordingSeconds}}s</view>
+    <view wx:elif="{{recordingState === 'evaluating'}}" class="recording-status">正在整理这句话…</view>
+    <view wx:elif="{{recordingState === 'ready'}}" class="recording-status">已录好 {{recordingSeconds}}s，可以试听或评分</view>
+    <view wx:else class="recording-status">说错没关系，每次开口都算进步</view>
+
+    <button wx:if="{{recordingState !== 'evaluating'}}" class="record-button {{recordingState === 'recording' ? 'stop' : ''}}" bindtap="handleRecordButton">
+      {{recordingState === 'recording' ? '■ 停止' : '● 开始录音'}}
+    </button>
+    <view wx:else class="loading-dots">•••</view>
+
+    <view wx:if="{{recordingState === 'ready'}}" class="ready-actions">
+      <button class="ghost-button mini" bindtap="playRecording">试听</button>
+      <button class="primary-button mini" bindtap="submitEvaluation">开始评分</button>
+    </view>
+    <view wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</view>
+  </view>
+
+  <view wx:if="{{result}}" class="result-card card">
+    <view class="result-top row">
+      <view class="score-circle">{{result.overall}}</view>
+      <view class="result-copy">
+        <view class="result-title">{{result.label.title}}</view>
+        <view class="result-hint">{{result.label.hint}}</view>
+      </view>
+    </view>
+    <view class="dimensions">
+      <view class="dimension">
+        <view class="row space-between"><text>词句匹配</text><text>{{result.accuracy}}</text></view>
+        <view class="dimension-track"><view style="width: {{result.accuracy}}%;"></view></view>
+      </view>
+      <view class="dimension">
+        <view class="row space-between"><text>节奏流畅</text><text>{{result.fluency}}</text></view>
+        <view class="dimension-track"><view style="width: {{result.fluency}}%;"></view></view>
+      </view>
+      <view class="dimension">
+        <view class="row space-between"><text>完整度</text><text>{{result.completeness}}</text></view>
+        <view class="dimension-track"><view style="width: {{result.completeness}}%;"></view></view>
+      </view>
+    </view>
+    <view wx:if="{{result.transcript}}" class="transcript"><text>识别到：</text>{{result.transcript}}</view>
+    <view wx:else class="transcript empty">没有识别到清晰的英文</view>
+    <view class="word-feedback">
+      <text wx:for="{{result.words}}" wx:key="index" class="word {{item.needsAttention ? 'attention' : ''}}">{{item.word}}</text>
+    </view>
+    <view wx:if="{{result.methodNote}}" class="method-note">{{result.methodNote}}</view>
+    <view class="result-actions">
+      <button class="ghost-button" bindtap="retry">再试一次</button>
+      <button class="primary-button" bindtap="nextSentence">{{isReviewMode ? '完成复习' : '下一句'}}</button>
+    </view>
+  </view>
+
+  <button wx:if="{{!result && recordingState !== 'recording' && recordingState !== 'evaluating'}}" class="skip" bindtap="skipSentence">这句先跳过</button>
+</view>

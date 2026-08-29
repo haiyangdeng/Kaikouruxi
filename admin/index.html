@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>开口入戏 · 内容后台</title>
+    <link rel="stylesheet" href="/admin/styles.css">
+  </head>
+  <body>
+    <main id="loginView" class="login-shell">
+      <section class="login-copy">
+        <div class="eyebrow">KAIKOU RUXI · STUDIO</div>
+        <h1>让每一句上线前，<br>都先经过人。</h1>
+        <p>维护原创场景、目标句和配音，通过编辑—审核—发布流程把内容安全地交给小程序。</p>
+      </section>
+      <section class="login-card">
+        <div class="logo">开</div>
+        <h2>内容管理后台</h2>
+        <p>仅供内部内容与审核人员使用</p>
+        <form id="loginForm">
+          <label>账号<input id="username" autocomplete="username" required></label>
+          <label>密码<input id="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit" class="primary">进入后台</button>
+          <div id="loginError" class="error"></div>
+        </form>
+        <div class="dev-note">本地开发账号仅绑定 127.0.0.1，生产环境不会启用。</div>
+      </section>
+    </main>
+
+    <main id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand"><span>开</span><div><strong>开口入戏</strong><small>内容工作室</small></div></div>
+        <nav>
+          <button class="nav-item active" data-panel="content">课程内容</button>
+          <button class="nav-item" data-panel="audit">操作日志</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div id="currentUser" class="current-user"></div>
+          <button id="logoutButton" class="text-button">退出登录</button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div><div class="eyebrow">CONTENT STUDIO</div><h1>课程内容</h1></div>
+          <div class="top-actions">
+            <button id="newSceneButton" class="secondary">＋ 新场景</button>
+            <button id="newLessonButton" class="primary">＋ 新课程</button>
+          </div>
+        </header>
+
+        <section id="metrics" class="metrics"></section>
+
+        <section id="contentPanel" class="content-layout">
+          <aside class="catalog-panel">
+            <div class="panel-title"><strong>课程目录</strong><span id="publishedVersion"></span></div>
+            <input id="searchInput" class="search" placeholder="搜索课程或场景">
+            <div id="lessonList" class="lesson-list"></div>
+          </aside>
+
+          <article id="emptyEditor" class="empty-editor">
+            <div>⌁</div>
+            <h2>选择一节课程开始维护</h2>
+            <p>保存只会修改草稿，审核发布后才会影响小程序。</p>
+          </article>
+
+          <article id="editor" class="editor hidden">
+            <div class="editor-head">
+              <div><span id="workflowBadge" class="badge"></span><h2 id="editorTitle"></h2></div>
+              <div class="editor-actions">
+                <button id="unpublishButton" class="danger-outline">下线</button>
+                <button id="submitButton" class="secondary">提交审核</button>
+                <button id="publishButton" class="primary">审核并发布</button>
+              </div>
+            </div>
+
+            <form id="lessonForm">
+              <section class="form-section">
+                <div class="section-heading"><div><span>01</span><h3>课程设定</h3></div><p>定义这一场发生在哪里、用户要完成什么。</p></div>
+                <div class="form-grid">
+                  <label>课程 ID<input id="lessonId" required pattern="[a-z0-9-]+"></label>
+                  <label>所属场景<select id="sceneId" required></select></label>
+                  <label class="wide">课程标题<input id="title" required></label>
+                  <label class="wide">剧情设定<textarea id="story" rows="3" required></textarea></label>
+                  <label>用户角色<input id="role" required></label>
+                  <label>课程目标<input id="goal" required></label>
+                  <label>难度<select id="difficulty"><option>A1</option><option>A2</option><option>B1</option></select></label>
+                  <label>预计时长（分钟）<input id="durationMinutes" type="number" min="1" max="20" required></label>
+                  <label class="wide">核心表达（每行一个）<textarea id="keyChunks" rows="3" required></textarea></label>
+                </div>
+              </section>
+
+              <section class="form-section">
+                <div class="section-heading"><div><span>02</span><h3>目标句与对话</h3></div><p>每节课 5～7 句，标准音频与对话音频缺一不可。</p></div>
+                <div id="sentenceList" class="sentence-editor-list"></div>
+                <button id="addSentenceButton" type="button" class="secondary full">＋ 添加一个目标句</button>
+              </section>
+
+              <div class="save-bar">
+                <div id="saveMessage" class="save-message">线上版本不会因保存草稿而改变</div>
+                <button id="saveButton" type="submit" class="primary">保存草稿</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <section id="auditPanel" class="audit-panel hidden">
+          <div class="audit-head"><div><h2>操作日志</h2><p>登录、编辑、审核、发布、下线和音频上传都会留下记录。</p></div><button id="refreshAudit" class="secondary">刷新</button></div>
+          <table><thead><tr><th>时间</th><th>操作者</th><th>操作</th><th>对象</th><th>摘要</th></tr></thead><tbody id="auditBody"></tbody></table>
+        </section>
+      </section>
+    </main>
+
+    <template id="sentenceTemplate">
+      <section class="sentence-editor">
+        <div class="sentence-head"><strong></strong><button type="button" class="remove-sentence">移除</button></div>
+        <div class="form-grid sentence-grid">
+          <label>句子 ID<input data-field="id" required pattern="[a-z0-9-]+"></label>
+          <label>核心表达<input data-field="keyChunk" required></label>
+          <label class="wide">对方台词<input data-field="partnerLine" required></label>
+          <label class="wide">用户目标句<input data-field="target" required></label>
+          <label class="wide">自然中文<input data-field="translation" required></label>
+          <label class="wide">使用提示<input data-field="usageNote" required></label>
+          <label>标准音频<div class="audio-field"><input data-field="audioNormal" readonly><input type="file" accept="audio/*" data-audio-kind="target"></div></label>
+          <label>对话音频<div class="audio-field"><input data-field="partnerAudio" readonly><input type="file" accept="audio/*" data-audio-kind="partner"></div></label>
+        </div>
+      </section>
+    </template>
+
+    <div id="toast" class="toast"></div>
+    <script src="/admin/app.js"></script>
+  </body>
+</html>

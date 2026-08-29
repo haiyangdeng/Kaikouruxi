@@ -1,0 +1,80 @@
+<view class="page home-page">
+  <view class="topline row space-between">
+    <view>
+      <view class="eyebrow">TODAY'S SCENE</view>
+      <view class="brand">开口入戏</view>
+    </view>
+    <view class="streak">🔥 {{stats.streak || 0}} 天</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在准备今天的场景…</view>
+
+  <block wx:else>
+    <view wx:if="{{continueLesson}}" class="continue-card card" bindtap="openLesson" data-id="{{continueLesson.id}}">
+      <view class="continue-label">继续上次练习</view>
+      <view class="continue-title">{{continueLesson.sceneEmoji}} {{continueLesson.title}}</view>
+      <view class="muted">从上次停下的位置继续</view>
+    </view>
+
+    <view class="hero card" bindtap="openLesson" data-id="{{dailyLesson.id}}">
+      <view class="hero-glow"></view>
+      <view class="pill">{{dailyLesson.difficulty}} · {{dailyLesson.durationMinutes}} 分钟</view>
+      <view class="hero-scene">{{dailyLesson.sceneEmoji}} {{dailyLesson.sceneTitle}}</view>
+      <view class="title">{{dailyLesson.title}}</view>
+      <view class="hero-story">{{dailyLesson.story}}</view>
+      <button class="primary-button hero-button" data-id="{{dailyLesson.id}}" catchtap="openLesson">开始今天的 5 分钟</button>
+    </view>
+
+    <view class="metrics card">
+      <view class="metric">
+        <view class="metric-value">{{stats.totalAttempts}}</view>
+        <view class="metric-label">累计开口</view>
+      </view>
+      <view class="metric-divider"></view>
+      <view class="metric">
+        <view class="metric-value">{{stats.completedLessons}}</view>
+        <view class="metric-label">完成课程</view>
+      </view>
+      <view class="metric-divider"></view>
+      <view class="metric">
+        <view class="metric-value">{{stats.activeDays}}</view>
+        <view class="metric-label">学习天数</view>
+      </view>
+    </view>
+
+    <view class="row space-between section-heading">
+      <view class="section-title">挑一个生活场景</view>
+      <view class="more" bindtap="openCourses">全部课程 →</view>
+    </view>
+
+    <view class="scene-grid">
+      <view wx:for="{{scenes}}" wx:key="id" class="scene-card card" bindtap="openLesson" data-id="{{item.lessons[0].id}}">
+        <view class="scene-emoji">{{item.emoji}}</view>
+        <view class="scene-title">{{item.title}}</view>
+        <view class="scene-subtitle">{{item.subtitle}}</view>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view wx:if="{{levelSheetVisible}}" class="sheet-mask" catchtouchmove="noop">
+  <view class="level-sheet">
+    <view class="eyebrow">先认识一下你</view>
+    <view class="sheet-title">哪句话更像现在的你？</view>
+    <view class="sheet-subtitle">只用来推荐难度，之后随时能改。</view>
+    <button class="level-option" data-level="A1" bindtap="chooseLevel">
+      <text class="level-tag">A1</text>
+      <text>能看懂简单句，但不太会说</text>
+    </button>
+    <button class="level-option recommended" data-level="A2" bindtap="chooseLevel">
+      <text class="level-tag">A2</text>
+      <text>能简单交流，但容易卡顿</text>
+    </button>
+    <button class="level-option" data-level="B1" bindtap="chooseLevel">
+      <text class="level-tag">B1</text>
+      <text>能交流，想说得更自然</text>
+    </button>
+    <button class="skip-button" bindtap="skipLevel">暂时跳过</button>
+  </view>
+</view>
+

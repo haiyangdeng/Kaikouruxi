@@ -1,0 +1,33 @@
+<view class="page result-page" wx:if="{{lesson}}">
+  <view class="confetti">✦　✧　✦</view>
+  <view class="eyebrow center">SCENE COMPLETE</view>
+  <view class="title center">这一场，你演完了</view>
+  <view class="lesson-name">{{lesson.sceneEmoji}} {{lesson.title}}</view>
+
+  <view class="stars">
+    <text wx:for="{{stars}}" wx:key="number" class="star {{item.filled ? 'filled' : ''}}">★</text>
+  </view>
+  <view class="star-note">星星奖励坚持开口、完成角色对话和不跳过</view>
+
+  <view class="summary card">
+    <view class="summary-item"><view class="summary-value">{{validAttempts}}</view><view class="summary-label">有效开口</view></view>
+    <view class="summary-divider"></view>
+    <view class="summary-item"><view class="summary-value">{{bestScore || '--'}}</view><view class="summary-label">平均最佳</view></view>
+    <view class="summary-divider"></view>
+    <view class="summary-item"><view class="summary-value">{{durationMinutes}}</view><view class="summary-label">练习分钟</view></view>
+  </view>
+
+  <view class="section-title">带走两个表达</view>
+  <view class="takeaways">
+    <view wx:for="{{takeaways}}" wx:key="*this" class="takeaway card">
+      <view class="takeaway-number">0{{index + 1}}</view>
+      <view>{{item}}</view>
+    </view>
+  </view>
+
+  <button class="primary-button" bindtap="openNext">{{nextLessonId ? '下一节课' : '返回首页'}}</button>
+  <view class="bottom-actions">
+    <button class="ghost-button" bindtap="goReview">复习薄弱句</button>
+    <button class="ghost-button" bindtap="goHome">回到首页</button>
+  </view>
+</view>

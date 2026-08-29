@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/courses/courses",
+    "pages/review/review",
+    "pages/profile/profile",
+    "pages/lesson/lesson",
+    "pages/practice/practice",
+    "pages/roleplay/roleplay",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "开口入戏",
+    "navigationBarBackgroundColor": "#fffaf0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f2e9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#79766f",
+    "selectedColor": "#216e5a",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/courses/courses",
+        "text": "课程"
+      },
+      {
+        "pagePath": "pages/review/review",
+        "text": "复习"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于完成英语跟读、角色对话和发音反馈"
+    }
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}
+

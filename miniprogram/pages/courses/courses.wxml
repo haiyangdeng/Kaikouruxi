@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="eyebrow">SCENE LIBRARY</view>
+  <view class="title">把英语放回生活里</view>
+  <view class="intro muted">每节课只完成一个具体任务，5～8 分钟说完一场。</view>
+
+  <scroll-view class="filters" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="filter-row">
+      <view class="filter {{selectedSceneId === 'all' ? 'active' : ''}}" data-id="all" bindtap="selectScene">全部</view>
+      <view wx:for="{{scenes}}" wx:key="id" class="filter {{selectedSceneId === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectScene">{{item.emoji}} {{item.title}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="lesson-list">
+    <view wx:for="{{lessons}}" wx:key="id" class="lesson-card card" data-id="{{item.id}}" bindtap="openLesson">
+      <view class="row space-between">
+        <view class="scene-label">{{item.sceneEmoji}} {{item.sceneTitle}}</view>
+        <view class="status {{item.state === '已完成' ? 'done' : ''}}">{{item.state}}</view>
+      </view>
+      <view class="lesson-title">{{item.title}}</view>
+      <view class="lesson-goal">{{item.goal}}</view>
+      <view class="lesson-meta">
+        <text>{{item.difficulty}}</text>
+        <text>·</text>
+        <text>{{item.durationMinutes}} 分钟</text>
+        <text>·</text>
+        <text>{{item.sentences.length}} 个表达</text>
+      </view>
+    </view>
+  </view>
+</view>
+

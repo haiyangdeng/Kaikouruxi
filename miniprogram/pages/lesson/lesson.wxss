@@ -1,0 +1,139 @@
+.scene-line {
+  color: var(--primary);
+  font-size: 24rpx;
+  font-weight: 700;
+  margin: 10rpx 0 14rpx;
+}
+
+.story {
+  background: #253d36;
+  color: #fff;
+  margin-top: 30rpx;
+  padding: 30rpx;
+}
+
+.story-label {
+  color: #a9d2c2;
+  font-size: 21rpx;
+  font-weight: 750;
+  letter-spacing: 3rpx;
+}
+
+.story-text {
+  font-size: 29rpx;
+  line-height: 1.7;
+  margin-top: 16rpx;
+}
+
+.role-line {
+  border-top: 2rpx solid rgba(255, 255, 255, 0.14);
+  color: #c1ccc7;
+  font-size: 23rpx;
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+}
+
+.role-line text {
+  color: #fff;
+  font-weight: 700;
+}
+
+.goal {
+  align-items: center;
+  display: flex;
+  padding: 26rpx;
+}
+
+.goal-icon {
+  align-items: center;
+  background: #e3f1eb;
+  border-radius: 50%;
+  color: var(--primary);
+  display: flex;
+  flex: none;
+  font-size: 28rpx;
+  font-weight: 800;
+  height: 70rpx;
+  justify-content: center;
+  margin-right: 22rpx;
+  width: 70rpx;
+}
+
+.goal-title {
+  font-size: 29rpx;
+  font-weight: 750;
+}
+
+.goal-meta {
+  font-size: 22rpx;
+  margin-top: 7rpx;
+}
+
+.chunks {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.chunk {
+  align-items: center;
+  display: flex;
+  padding: 20rpx 24rpx;
+}
+
+.chunk-number {
+  color: #ba743a;
+  font-size: 20rpx;
+  font-weight: 800;
+  margin-right: 22rpx;
+}
+
+.chunk-text {
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.stages {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin-top: 34rpx;
+  padding: 24rpx 16rpx;
+}
+
+.stage {
+  color: var(--muted);
+  font-size: 20rpx;
+  text-align: center;
+}
+
+.stage text {
+  background: #eee8dd;
+  border-radius: 50%;
+  display: block;
+  font-weight: 800;
+  height: 42rpx;
+  line-height: 42rpx;
+  margin: 0 auto 8rpx;
+  width: 42rpx;
+}
+
+.stage-line {
+  background: var(--line);
+  height: 2rpx;
+  margin: -20rpx 16rpx 0;
+  width: 56rpx;
+}
+
+.start-button {
+  margin-top: 28rpx;
+}
+
+.privacy-note {
+  color: var(--muted);
+  font-size: 21rpx;
+  margin-top: 14rpx;
+  text-align: center;
+}
+

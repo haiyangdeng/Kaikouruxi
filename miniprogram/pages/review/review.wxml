@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="eyebrow">YOUR LINES</view>
+  <view class="title">把卡住的句子说顺</view>
+  <view class="muted intro">收藏、低于 75 分或跳过的句子会出现在这里。</view>
+
+  <view wx:if="{{items.length === 0}}" class="empty-state card">
+    <view class="empty-icon">✓</view>
+    <view class="empty-title">今天没有待复习的句子</view>
+    <view class="muted">去完成一节课，收藏喜欢的表达吧。</view>
+    <button class="secondary-button" bindtap="openCourses">看看课程</button>
+  </view>
+
+  <view wx:else class="review-list">
+    <view wx:for="{{items}}" wx:key="index" class="review-card card" data-lesson="{{item.lesson.id}}" data-sentence="{{item.sentence.id}}" bindtap="practice">
+      <view class="row space-between">
+        <view class="scene-label">{{item.lesson.sceneEmoji}} {{item.lesson.title}}</view>
+        <view wx:if="{{item.bestScore !== null}}" class="score">最佳 {{item.bestScore}}</view>
+        <view wx:else class="score">待开口</view>
+      </view>
+      <view class="target">{{item.sentence.target}}</view>
+      <view class="translation">{{item.sentence.translation}}</view>
+      <view class="row space-between footer"><text>{{item.favorite ? '★ 已收藏' : '薄弱句'}}</text><text>练这一句 →</text></view>
+    </view>
+  </view>
+</view>

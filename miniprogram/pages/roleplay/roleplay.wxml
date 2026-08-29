@@ -1,0 +1,65 @@
+<view class="page role-page" wx:if="{{sentence}}">
+  <view class="row space-between">
+    <view>
+      <view class="eyebrow">FINAL SCENE</view>
+      <view class="role-title">现在，进入角色</view>
+    </view>
+    <view class="turn-label">{{turn + 1}} / {{lesson.sentences.length}}</view>
+  </view>
+  <view class="progress-track"><view class="progress-fill" style="width: {{progressPercent}}%;"></view></view>
+
+  <view class="set-card card">
+    <view class="set-scene">{{lesson.sceneEmoji}} {{lesson.sceneTitle}}</view>
+    <view class="set-story">{{lesson.story}}</view>
+    <view class="set-role">你是：{{lesson.role}}</view>
+  </view>
+
+  <view class="dialogue">
+    <view class="partner-turn">
+      <view class="avatar">TA</view>
+      <view class="bubble">
+        <view class="bubble-label">对方说</view>
+        <view class="partner-text">{{sentence.partnerLine}}</view>
+        <button class="replay" bindtap="playPartner">▶ 再听一次</button>
+      </view>
+    </view>
+
+    <view class="your-turn">
+      <view class="your-bubble">
+        <view class="bubble-label you">轮到你</view>
+        <view class="prompt-cn">{{sentence.translation}}</view>
+        <view class="prompt-key">关键词：{{sentence.keyChunk}}</view>
+        <view wx:if="{{showTarget}}" class="target-hint">{{sentence.target}}</view>
+        <button wx:else class="show-hint" bindtap="revealTarget">需要时查看英文</button>
+      </view>
+      <view class="avatar you-avatar">你</view>
+    </view>
+  </view>
+
+  <view wx:if="{{isMockMode}}" class="dev-banner">开发模拟评分 · 仅验证角色对话流程</view>
+  <view wx:else class="evaluation-note">本地规则评分 · 不调用付费云服务</view>
+
+  <view class="control-card card">
+    <view wx:if="{{state === 'partner'}}" class="state-copy">先听对方说完…</view>
+    <view wx:elif="{{state === 'recording'}}" class="state-copy active">正在录音 {{recordingSeconds}}s</view>
+    <view wx:elif="{{state === 'evaluating'}}" class="state-copy">正在整理你的回答…</view>
+    <view wx:elif="{{result}}" class="mini-result">
+      <view class="mini-score">{{result.overall}}</view>
+      <view><view class="mini-title">{{result.label.title}}</view><view class="mini-hint">{{result.label.hint}}</view></view>
+    </view>
+    <view wx:else class="state-copy">不用背得一模一样，先自然地说出来</view>
+    <view wx:if="{{result && result.transcript}}" class="mini-transcript">识别到：{{result.transcript}}</view>
+
+    <button wx:if="{{state === 'ready' || state === 'recording'}}" class="record-button {{state === 'recording' ? 'stop' : ''}}" bindtap="handleRecordButton">
+      {{state === 'recording' ? '■ 停止' : '● 开始说'}}
+    </button>
+
+    <view wx:if="{{result}}" class="result-actions">
+      <button class="ghost-button" bindtap="retry">再说一次</button>
+      <button class="primary-button" bindtap="nextTurn">{{turn + 1 === lesson.sentences.length ? '完成这一场' : '下一轮'}}</button>
+    </view>
+    <view wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</view>
+  </view>
+
+  <button wx:if="{{!result && state !== 'recording' && state !== 'evaluating'}}" class="skip" bindtap="skip">跳过这一轮</button>
+</view>

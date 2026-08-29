@@ -1,0 +1,82 @@
+.intro {
+  line-height: 1.6;
+  margin-top: 12rpx;
+}
+
+.empty-state {
+  margin-top: 40rpx;
+  padding: 54rpx 30rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  align-items: center;
+  background: #e3f1eb;
+  border-radius: 50%;
+  color: var(--primary);
+  display: flex;
+  font-size: 42rpx;
+  font-weight: 800;
+  height: 100rpx;
+  justify-content: center;
+  margin: 0 auto 20rpx;
+  width: 100rpx;
+}
+
+.empty-title {
+  font-size: 31rpx;
+  font-weight: 800;
+  margin-bottom: 8rpx;
+}
+
+.empty-state button {
+  margin-top: 28rpx;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.review-card {
+  padding: 25rpx;
+}
+
+.scene-label {
+  color: var(--primary);
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.score {
+  background: #fff0dc;
+  border-radius: 999rpx;
+  color: #985a28;
+  font-size: 19rpx;
+  padding: 7rpx 12rpx;
+}
+
+.target {
+  font-family: Georgia, serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 18rpx;
+}
+
+.translation {
+  color: var(--muted);
+  font-size: 23rpx;
+  margin-top: 8rpx;
+}
+
+.footer {
+  border-top: 2rpx solid var(--line);
+  color: var(--primary);
+  font-size: 20rpx;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+}
+

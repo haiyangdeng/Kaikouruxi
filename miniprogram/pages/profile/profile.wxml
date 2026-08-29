@@ -1,0 +1,45 @@
+<view class="page" wx:if="{{profile}}">
+  <view class="eyebrow">YOUR PROGRESS</view>
+  <view class="title">每一次开口，都算数</view>
+
+  <view class="stats-card card">
+    <view class="big-stat"><view class="big-value">{{stats.streak}}</view><view class="big-label">连续学习天数</view></view>
+    <view class="small-stats">
+      <view><text>{{stats.totalAttempts}}</text><label>累计开口</label></view>
+      <view><text>{{stats.completedLessons}}</text><label>完成课程</label></view>
+      <view><text>{{stats.activeDays}}</text><label>学习天数</label></view>
+    </view>
+  </view>
+
+  <view class="section-title">我的英语水平</view>
+  <view class="level-grid">
+    <view wx:for="{{levels}}" wx:key="value" class="level-card card {{profile.level === item.value ? 'active' : ''}}" data-level="{{item.value}}" bindtap="chooseLevel">
+      <view class="level-value">{{item.value}}</view>
+      <view class="level-label">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">练习设置</view>
+  <view class="settings card">
+    <view class="setting-row row space-between">
+      <view><view class="setting-title">角色台词自动播放</view><view class="setting-note">进入下一轮时先听对方说</view></view>
+      <switch color="#216e5a" checked="{{profile.autoPlay}}" bindchange="changeAutoPlay" />
+    </view>
+    <view class="setting-row speed-row">
+      <view class="setting-title">默认播放速度</view>
+      <view class="speed-options">
+        <view class="speed {{profile.playbackRate === 0.8 ? 'active' : ''}}" data-speed="0.8" bindtap="chooseSpeed">0.8×</view>
+        <view class="speed {{profile.playbackRate === 1 ? 'active' : ''}}" data-speed="1" bindtap="chooseSpeed">1.0×</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">数据与隐私</view>
+  <view class="menu card">
+    <view class="menu-item" bindtap="openPrivacy"><text>小程序隐私保护指引</text><text>›</text></view>
+    <view class="menu-item danger" bindtap="resetLearning"><text>清除本地学习记录</text><text>›</text></view>
+  </view>
+
+  <view class="build-note">内测开发版 · 原始录音默认不长期保存</view>
+</view>
+
