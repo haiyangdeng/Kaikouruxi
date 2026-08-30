@@ -85,6 +85,7 @@
   background: #fff3dd;
   color: #174e41;
   margin-top: 32rpx;
+  white-space: nowrap;
 }
 
 .metrics {
@@ -216,4 +217,3 @@
   font-size: 24rpx;
   margin-top: 4rpx;
 }
-

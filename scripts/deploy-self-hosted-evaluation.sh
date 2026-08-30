@@ -5,7 +5,7 @@ project_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 server="codex@121.199.75.201"
 remote_directory="/opt/kaikou-ruxi"
 control_path="/tmp/kaikou-ruxi-ssh-$$"
-ssh_options=(-o ControlMaster=auto -o ControlPersist=120 -o "ControlPath=${control_path}")
+ssh_options=(-o BatchMode=yes -o ControlMaster=auto -o ControlPersist=120 -o "ControlPath=${control_path}")
 
 close_connection() {
   ssh -o "ControlPath=${control_path}" -O exit "${server}" >/dev/null 2>&1 || true
@@ -14,7 +14,7 @@ trap close_connection EXIT
 
 echo "正在上传代码；不会上传本地 .env、运行时文件或微信私有配置。"
 rsync --archive --compress \
-  -e "ssh -o ControlMaster=auto -o ControlPersist=120 -o ControlPath=${control_path}" \
+  -e "ssh -o BatchMode=yes -o ControlMaster=auto -o ControlPersist=120 -o ControlPath=${control_path}" \
   --exclude '.env' \
   --exclude '.git' \
   --exclude '.runtime' \
